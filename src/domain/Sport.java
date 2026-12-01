@@ -4,11 +4,15 @@
  */
 package domain;
 
+import java.util.TreeSet;
+
 /**
  *
  * @author 2005m
  */
 public class Sport implements Comparable {
+    private String name;
+    private TreeSet<SportFacility> sportsFacilitySet;
 
     @Override
     public int compareTo(Object o) {

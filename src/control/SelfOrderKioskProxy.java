@@ -4,11 +4,13 @@
  */
 package control;
 
+import sienens.SelfOrderKiosk;
+
 /**
  *
  * @author 2005m
  */
 public class SelfOrderKioskProxy {
-    private SeldOrderKiosk kiosk;
-    private TranslatorManager translator;
+    private SelfOrderKiosk kiosk;
+    private TranslatorManager translator  ;
 }

@@ -4,10 +4,16 @@
  */
 package control;
 
+import domain.Sport;
+import domain.SportFacility;
+import java.time.LocalDateTime;
+
 /**
  *
  * @author 2005m
  */
 public class ShoppingCart {
-    
+    private LocalDateTime reservation;
+    private Sport selectedSport;
+    private SportFacility selectedSportFacility;
 }

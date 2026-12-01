@@ -4,10 +4,13 @@
  */
 package domain;
 
+import java.util.TreeSet;
+
 /**
  *
  * @author 2005m
  */
 public class SportsCenter {
-    
+    private TreeSet<Sport> sportSet;
+    private FacilitySchedule facilitySchedule;
 }
