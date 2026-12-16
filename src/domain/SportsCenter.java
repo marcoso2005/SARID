@@ -4,6 +4,7 @@
  */
 package domain;
 
+import java.util.Set;
 import java.util.TreeSet;
 
 /**
@@ -13,4 +14,21 @@ import java.util.TreeSet;
 public class SportsCenter {
     private TreeSet<Sport> sportSet;
     private FacilitySchedule facilitySchedule;
+
+    public SportsCenter() {
+    }
+    
+    private void loadData(){
+        
+    }
+
+    public Set<Sport> getSportSet() {
+        return sportSet;
+    }
+
+    public FacilitySchedule getFacilitySchedule() {
+        return facilitySchedule;
+    }
+    
+    
 }

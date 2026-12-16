@@ -4,6 +4,8 @@
  */
 package control;
 
+import domain.Sport;
+
 /**
  *
  * @author 2005m
@@ -11,4 +13,25 @@ package control;
 public class OperationContext {
     private SportsCenter sportCenter;
     private ShoppingCart shoppingCart;
+    private SelfOrderKioskProxy kiosk;
+
+    public OperationContext(SportsCenter sportCenter) {
+        this.sportCenter = sportCenter;
+    }
+
+    public SportsCenter getSportCenter() {
+        return sportCenter;
+    }
+
+    public ShoppingCart getShoppingCart() {
+        return shoppingCart;
+    }
+    
+    public Sport getSelectedSport(){
+        return shoppingCart.getSport();
+    }
+    
+    public SelfOrderKioskProxy getKiosk(){
+        return kiosk;
+    }
 }

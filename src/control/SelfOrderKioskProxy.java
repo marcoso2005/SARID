@@ -4,6 +4,7 @@
  */
 package control;
 
+import java.util.List;
 import sienens.SelfOrderKiosk;
 
 /**
@@ -11,6 +12,39 @@ import sienens.SelfOrderKiosk;
  * @author 2005m
  */
 public class SelfOrderKioskProxy {
+
     private SelfOrderKiosk kiosk;
-    private TranslatorManager translator  ;
+    private TranslatorManager translator;
+
+    public void setoperation(char optionNumber, String text) {
+
+    }
+    
+    public void setTitle(String title){
+        
+    }
+    
+    public void setDescription(String description){
+        
+    }
+    
+    public char waitEvent(int time){
+        return '0';
+    }
+    
+    public long getCardNumber(){
+        return 0;
+    }
+    
+    public void print(List<String> ticket){
+        
+    }
+    
+    public void setMode(int mode){
+        
+    }
+    
+    public void clearScreen(){
+        
+    }
 }

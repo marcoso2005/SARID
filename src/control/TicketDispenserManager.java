@@ -9,5 +9,8 @@ package control;
  * @author 2005m
  */
 public class TicketDispenserManager {
-    
+    public void start(){
+        SportsCenter sportCenter = new SportsCenter();
+        TranslatorManager translatorManager = new TranslatorManager();
+    }
 }
