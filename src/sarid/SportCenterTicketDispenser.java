@@ -4,6 +4,8 @@
  */
 package sarid;
 
+import control.TicketDispenserManager;
+
 /**
  *
  * @author 2005m
@@ -14,7 +16,9 @@ public class SportCenterTicketDispenser {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        TicketDispenserManager ticketDispenser = new TicketDispenserManager();{
+        ticketDispenser.start();
+    }
     }
     
 }

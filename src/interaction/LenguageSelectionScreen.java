@@ -4,10 +4,24 @@
  */
 package interaction;
 
+import control.OperationContext;
+
 /**
  *
  * @author 2005m
  */
 public class LenguageSelectionScreen extends Screen{
+    
+    public LenguageSelectionScreen(OperationContext operationContext) {
+        super(operationContext);
+    }
+    
+    public Screen show(){
+        return null;
+    }
+    
+    public void configureButtons(){
+        
+    }
     
 }

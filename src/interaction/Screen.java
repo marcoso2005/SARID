@@ -4,10 +4,28 @@
  */
 package interaction;
 
+import control.OperationContext;
+import sienens.SelfOrderKiosk;
+
 /**
  *
  * @author 2005m
  */
 public class Screen {
     
+    Screen(OperationContext operationContext){
+        
+    }
+    
+    protected void configuraButtons(){
+        
+    }
+    
+    public Screen show(){
+        return null;
+    }
+    
+    public SelfOrderKiosk getSelfOrderKiosk(){
+        return null;
+    }
 }

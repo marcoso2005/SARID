@@ -4,10 +4,23 @@
  */
 package interaction;
 
+import control.OperationContext;
+
 /**
  *
  * @author 2005m
  */
 public class CommunicationErrorScreen extends Screen{
     
+    public CommunicationErrorScreen(OperationContext operationContext) {
+        super(operationContext);
+    }
+    
+    public Screen show(){
+        return null;
+    }
+    
+    public void configureButtons(){
+        
+    }
 }
