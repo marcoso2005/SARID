@@ -4,6 +4,9 @@
  */
 package control;
 
+import interaction.Screen;
+import interaction.SportSelectionScreen;
+
 /**
  *
  * @author 2005m
@@ -12,5 +15,9 @@ public class TicketDispenserManager {
     public void start(){
         SportsCenter sportCenter = new SportsCenter();
         TranslatorManager translatorManager = new TranslatorManager();
+        SelfOrderKioskProxy kiosk = new SelfOrderKioskProxy(translatorManager);
+        OperationContext operationContext = new OperationContext(sportCenter,kiosk);
+        Screen nextScreen = new SportSelectionScreen(operationContext);
+        nextScreen = nextScreen.show();
     }
 }

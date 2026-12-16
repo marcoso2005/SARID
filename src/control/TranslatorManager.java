@@ -25,11 +25,11 @@ public class TranslatorManager {
     }
 
     public void setCurrentTranslator(String currentTranslator) {
-        
+        this.currentTranslator = translatorMap.get(currentTranslator);
     }
     
     public Translator[] getTranslatorArray(){
-        return null;
+        return translatorMap.values().toArray(new Translator[0]);
     }
     
     private void loadTranslators(){

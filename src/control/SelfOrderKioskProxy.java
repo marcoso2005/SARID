@@ -16,8 +16,13 @@ public class SelfOrderKioskProxy {
     private SelfOrderKiosk kiosk;
     private TranslatorManager translator;
 
+    public SelfOrderKioskProxy(TranslatorManager translator) {
+        kiosk = new SelfOrderKiosk();
+        this.translator = translator;
+    }
+    
     public void setoperation(char optionNumber, String text) {
-
+        
     }
     
     public void setTitle(String title){

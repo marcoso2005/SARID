@@ -34,6 +34,6 @@ public class Translator {
     }
     
     public String translate(String text){
-        return "";
+        return dictionary.get(text);
     }
 }

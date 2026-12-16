@@ -15,8 +15,11 @@ public class OperationContext {
     private ShoppingCart shoppingCart;
     private SelfOrderKioskProxy kiosk;
 
-    public OperationContext(SportsCenter sportCenter) {
+    public OperationContext(SportsCenter sportCenter,SelfOrderKioskProxy kiosk) {
         this.sportCenter = sportCenter;
+        this.kiosk = kiosk;
+        shoppingCart = new ShoppingCart();
+        kiosk.setMode(0);
     }
 
     public SportsCenter getSportCenter() {
