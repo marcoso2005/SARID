@@ -25,15 +25,9 @@ public class SportSelectionScreen extends Screen {
         SelfOrderKioskProxy kiosk = operationContext.getKiosk();
         kiosk.clearScreen();
         kiosk.setTitle(TextConstants.titleSelectFacility);
-        char optionNumber = 'A';
         List<Sport> sports = new ArrayList<>(operationContext.getSportCenter().getSports());
-        for (Sport s : sports) {
-            kiosk.setOperation(optionNumber, s.getName());
-            optionNumber++;
-        }
         
-        kiosk.setOperation('U', TextConstants.cancel);
-        kiosk.setOperation('T', TextConstants.changeIdiom);
+        this.configureButtons(kiosk,sports);
         
         char selectedChar = kiosk.waitEvent(30);
         
@@ -49,8 +43,15 @@ public class SportSelectionScreen extends Screen {
         return nextScreen;
     }
 
-    public void configureButtons() {
-
+    public void configureButtons(SelfOrderKioskProxy kiosk,List<Sport> sports) {
+        char optionNumber = 'A';
+        for (Sport s : sports) {
+            kiosk.setOperation(optionNumber, s.getName());
+            optionNumber++;
+        }
+        
+        kiosk.setOperation('U', TextConstants.cancel);
+        kiosk.setOperation('T', TextConstants.changeIdiom);
     }
 
 }

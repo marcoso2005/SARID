@@ -26,7 +26,7 @@ public class LenguageSelectionScreen extends Screen{
         kiosk.setTitle(TextConstants.titleSelectidiom);
         String [] lenguajes = kiosk.getTranslatorName();
         
-        this.configureButtons(lenguajes);
+        this.configureButtons(kiosk,lenguajes);
         
         char selectedChar = kiosk.waitEvent(30);
         
@@ -39,8 +39,7 @@ public class LenguageSelectionScreen extends Screen{
         return nextScreen;
     }
     
-    public void configureButtons(String [] lenguajes){
-        SelfOrderKioskProxy kiosk = operationContext.getKiosk();
+    public void configureButtons(SelfOrderKioskProxy kiosk, String [] lenguajes){
         
         char optionNumber = 'A';
         for (String n : lenguajes) {
