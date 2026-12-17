@@ -38,18 +38,16 @@ public class SportSelectionScreen extends Screen {
         
         char selectedChar = kiosk.waitEvent(1000);
         
-        
-        if(selectedChar == 'U'){
-            
-        }else if(selectedChar == 'T'){
-            
+        Screen nextScreen = this;
+        if(selectedChar == 'T'){
+            nextScreen = new LenguageSelectionScreen(operationContext);
         }else if (selectedChar >= 'A' && selectedChar <= 'O'){
             int selectedOption = selectedChar - 'A';
-        }else{
-            
+            operationContext.getShoppingCart().setSport(sports.get(selectedOption));
+            nextScreen = new SportFacilitySelectionScreen(operationContext);
         }
-
-        return this;
+        
+        return nextScreen;
     }
 
     public void configureButtons() {
