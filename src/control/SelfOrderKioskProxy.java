@@ -22,34 +22,37 @@ public class SelfOrderKioskProxy {
     }
     
     public void setoperation(char optionNumber, String text) {
-        
+        kiosk.setOption(optionNumber, translator.translate(text));
     }
     
     public void setTitle(String title){
-        
-    }
+        kiosk.setTitle(translator.translate(title));
+   }
     
     public void setDescription(String description){
-        
+        kiosk.setDescription(translator.translate(description));
     }
     
     public char waitEvent(int time){
-        return '0';
+        return kiosk.waitEvent(time);
     }
     
     public long getCardNumber(){
-        return 0;
+        return kiosk.getCardNumber();
     }
     
     public void print(List<String> ticket){
-        
+        kiosk.print(ticket);
     }
     
     public void setMode(int mode){
-        
+        kiosk.setMode(mode);
     }
     
     public void clearScreen(){
-        
+        setTitle(null);
+        for (int i = 'A'; i < 'U'; i++) {
+            setoperation((char) i, null);
+        }
     }
 }

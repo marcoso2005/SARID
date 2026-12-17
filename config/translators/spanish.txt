@@ -1,2 +1,21 @@
-hola-hola
-adios-adios
+Tenis-Tenis
+Pista 1-Pista 1
+Pista de hierba-Pista de Hierba
+Pista 2-Pista 2
+Pista 3-Pista 3
+Pista 4-Pista 4
+Pista 5-Pista 5
+Pista 6-Pista 6
+Pista de cemento-Pista de Cemento
+Natación deportiva-Natación Deportiva
+Piscina Olimpica-Piscina Olímpica
+Piscina de 10 calles-Piscina de 10 Calles
+Natación recreativa-Natación Recreativa
+Piscina Recreativa-Piscina Recreativa
+Piscina redonda con zona de cesped-Piscina Redonda con Zona de Césped
+Baloncesto-Baloncesto
+Cancha 1-Cancha 1
+Cancha 2-Cancha 2
+Cancha 3-Cancha 3
+Cancha completa de baloncesto-Cancha Completa de Baloncesto
+Media cancha-Media Cancha

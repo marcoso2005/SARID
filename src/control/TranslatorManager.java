@@ -48,6 +48,10 @@ public class TranslatorManager {
         }
     }
     
+    public String translate(String text){
+        return currentTranslator.translate(text);
+    }
+    
     private void setDefaultTranslator(){
         this.currentTranslator = translatorMap.get("spanish");
     }

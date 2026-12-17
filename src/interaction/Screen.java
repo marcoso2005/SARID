@@ -12,9 +12,10 @@ import sienens.SelfOrderKiosk;
  * @author 2005m
  */
 public class Screen {
+    protected OperationContext operationContext;
     
     Screen(OperationContext operationContext){
-        
+        this.operationContext = operationContext;
     }
     
     protected void configuraButtons(){

@@ -28,8 +28,10 @@ public class Sport implements Comparable<Sport> {
     public void addSportFacility(SportFacility facility) {
         this.sportsFacilitySet.add(facility);
     }
-    
-    
+
+    public String getName() {
+        return name;
+    }
 
     @Override
     public int hashCode() {
