@@ -10,6 +10,7 @@ package interaction;
  */
 public class TextConstants {
     public static final String titleSelectFacility = "Seleccione la instalación a reservar";
+    public static final String titleSelectidiom = "Seleccione el idioma";
     public static final String cancel = "Cancelar";
     public static final String changeIdiom = "Cambiar idioma";
 }

@@ -24,3 +24,4 @@ Cancelar-Cancelar
 Cambiar idioma-Cambiar idioma
 Espanol-Espanol
 Ingles-Ingles
+Seleccione el idioma-Seleccione el idioma
