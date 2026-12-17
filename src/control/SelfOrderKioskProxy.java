@@ -21,7 +21,7 @@ public class SelfOrderKioskProxy {
         this.translator = translator;
     }
     
-    public void setoperation(char optionNumber, String text) {
+    public void setOperation(char optionNumber, String text) {
         kiosk.setOption(optionNumber, translator.translate(text));
     }
     
@@ -49,10 +49,18 @@ public class SelfOrderKioskProxy {
         kiosk.setMode(mode);
     }
     
+    public String[] getTranslatorName(){
+        return translator.getTranslatorArrayName();
+    }
+    
     public void clearScreen(){
         setTitle(null);
         for (int i = 'A'; i < 'U'; i++) {
-            setoperation((char) i, null);
+            setOperation((char) i, null);
         }
+    }
+    
+    public void setCurrentTranslator(String currentTranslator) {
+        translator.setCurrentTranslator(currentTranslator);
     }
 }

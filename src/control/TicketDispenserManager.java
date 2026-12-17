@@ -18,6 +18,8 @@ public class TicketDispenserManager {
         SelfOrderKioskProxy kiosk = new SelfOrderKioskProxy(translatorManager);
         OperationContext operationContext = new OperationContext(sportCenter,kiosk);
         Screen nextScreen = new SportSelectionScreen(operationContext);
-        nextScreen = nextScreen.show();
+        while(true){
+            nextScreen = nextScreen.show();
+        }
     }
 }

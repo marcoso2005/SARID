@@ -28,15 +28,14 @@ public class SportSelectionScreen extends Screen {
         char optionNumber = 'A';
         List<Sport> sports = new ArrayList<>(operationContext.getSportCenter().getSports());
         for (Sport s : sports) {
-            kiosk.setoperation(optionNumber, s.getName());
+            kiosk.setOperation(optionNumber, s.getName());
             optionNumber++;
         }
         
-        kiosk.setoperation('U', TextConstants.cancel);
-        kiosk.setoperation('T', TextConstants.changeIdiom);
+        kiosk.setOperation('U', TextConstants.cancel);
+        kiosk.setOperation('T', TextConstants.changeIdiom);
         
-        
-        char selectedChar = kiosk.waitEvent(1000);
+        char selectedChar = kiosk.waitEvent(30);
         
         Screen nextScreen = this;
         if(selectedChar == 'T'){

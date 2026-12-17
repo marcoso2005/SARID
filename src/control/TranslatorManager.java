@@ -32,6 +32,10 @@ public class TranslatorManager {
         return translatorMap.values().toArray(new Translator[0]);
     }
     
+    public String[] getTranslatorArrayName(){
+        return translatorMap.keySet().toArray(new String[0]);
+    }
+    
     private void loadTranslators(){
         translatorMap = new HashMap<>();
         try (BufferedReader br = new BufferedReader(new FileReader("./config/idioms.txt"))) {
@@ -53,7 +57,7 @@ public class TranslatorManager {
     }
     
     private void setDefaultTranslator(){
-        this.currentTranslator = translatorMap.get("spanish");
+        this.currentTranslator = translatorMap.get("Espanol");
     }
     
 }

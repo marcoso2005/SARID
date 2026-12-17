@@ -19,3 +19,8 @@ Cancha 2-Cancha 2
 Cancha 3-Cancha 3
 Cancha completa de baloncesto-Cancha Completa de Baloncesto
 Media cancha-Media Cancha
+Seleccione la instalación a reservar-Seleccione la instalación a reservar
+Cancelar-Cancelar
+Cambiar idioma-Cambiar idioma
+Espanol-Espanol
+Ingles-Ingles

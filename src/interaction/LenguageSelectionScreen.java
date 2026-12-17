@@ -5,6 +5,9 @@
 package interaction;
 
 import control.OperationContext;
+import control.SelfOrderKioskProxy;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -14,10 +17,31 @@ public class LenguageSelectionScreen extends Screen{
     
     public LenguageSelectionScreen(OperationContext operationContext) {
         super(operationContext);
+        operationContext.getKiosk().setMode(0);
     }
     
     public Screen show(){
-        return null;
+        SelfOrderKioskProxy kiosk = operationContext.getKiosk();
+        kiosk.clearScreen();
+        kiosk.setTitle(TextConstants.titleSelectFacility);
+        char optionNumber = 'A';
+        String [] lenguajes = kiosk.getTranslatorName();
+        for (String n : lenguajes) {
+            kiosk.setOperation(optionNumber, n);
+            optionNumber++;
+        }
+        
+        kiosk.setOperation('U', TextConstants.cancel);
+        
+        char selectedChar = kiosk.waitEvent(30);
+        
+        Screen nextScreen = new SportSelectionScreen(operationContext);
+        if (selectedChar >= 'A' && selectedChar <= 'O'){
+            int selectedOption = selectedChar - 'A';
+            kiosk.setCurrentTranslator(lenguajes[selectedOption]);
+        }
+        
+        return nextScreen;
     }
     
     public void configureButtons(){

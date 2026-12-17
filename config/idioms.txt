@@ -1,2 +1,2 @@
-spanish-translators/spanish.txt
-english-translators/english.txt
+Espanol-translators/spanish.txt
+Ingles-translators/english.txt
