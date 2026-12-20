@@ -44,13 +44,14 @@ public class SportSelectionScreen extends Screen {
     }
 
     public void configureButtons(SelfOrderKioskProxy kiosk,List<Sport> sports) {
+        super.configureButtons();
+        
         char optionNumber = 'A';
         for (Sport s : sports) {
             kiosk.setOperation(optionNumber, s.getName());
             optionNumber++;
         }
         
-        kiosk.setOperation('U', TextConstants.cancel);
         kiosk.setOperation('T', TextConstants.changeIdiom);
     }
 

@@ -19,7 +19,7 @@ public class Screen {
     }
     
     protected void configureButtons(){
-        
+        operationContext.getKiosk().setOperation('U', TextConstants.cancel);
     }
     
     public Screen show(){

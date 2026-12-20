@@ -40,14 +40,13 @@ public class LenguageSelectionScreen extends Screen{
     }
     
     public void configureButtons(SelfOrderKioskProxy kiosk, String [] lenguajes){
+        super.configureButtons();
         
         char optionNumber = 'A';
         for (String n : lenguajes) {
             kiosk.setOperation(optionNumber, n);
             optionNumber++;
         }
-        
-        kiosk.setOperation('U', TextConstants.cancel);
     }
     
 }

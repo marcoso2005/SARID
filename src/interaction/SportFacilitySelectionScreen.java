@@ -97,11 +97,10 @@ public class SportFacilitySelectionScreen extends Screen {
     }
 
     public void configureButtons(SelfOrderKioskProxy kiosk) {
+        super.configureButtons();
         kiosk.setOperation('P', TextConstants.previousDay);
         kiosk.setOperation('Q', TextConstants.followingDay);
         kiosk.setOperation('R', TextConstants.previousHour);
         kiosk.setOperation('S', TextConstants.followingHour);
-
-        kiosk.setOperation('U', TextConstants.cancel);
     }
 }
