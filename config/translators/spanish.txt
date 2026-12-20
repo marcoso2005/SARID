@@ -1,3 +1,4 @@
+__locale__-es
 Tenis-Tenis
 Pista 1-Pista 1
 Pista de hierba-Pista de Hierba
@@ -25,3 +26,8 @@ Cambiar idioma-Cambiar idioma
 Espanol-Espanol
 Ingles-Ingles
 Seleccione el idioma-Seleccione el idioma
+Dia anterior-Dia anterior
+Dia siguiente-Dia siguiente
+Hora anteiror-Hora anterior
+Hora siguiente-Hora siguiente
+Seleccione para: %DATE% de %START% a %END%-Seleccione para: %DATE% de %START% a %END%

@@ -33,7 +33,12 @@ public class FacilitySchedule implements Serializable {
     }
 
     public int bookingCountAt(LocalDateTime date, SportFacility facility) {
-        return 0;
+        Map<LocalDateTime,Integer> sportReservations = reservations.get(facility);
+        int numReservations = 0;
+        if(sportReservations != null){
+            numReservations = sportReservations.get(date);
+        }
+        return numReservations;
     }
 
     private void serialize() {

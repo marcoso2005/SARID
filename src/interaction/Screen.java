@@ -18,7 +18,7 @@ public class Screen {
         this.operationContext = operationContext;
     }
     
-    protected void configuraButtons(){
+    protected void configureButtons(){
         
     }
     

@@ -1,2 +1,4 @@
+__locale__-en
 hola-hello
 adios-goodby
+Seleccione para: %DATE% de %START% a %END%-Select for: %DATE% from %START% to %END%

@@ -34,9 +34,31 @@ public class SportFacility implements Comparable<SportFacility> {
         this.closing = closing;
     }
 
+    public int getReservationLimit() {
+        return reservationLimit;
+    }
+
     public BigDecimal getPrice() {
         return price;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public LocalTime getOpening() {
+        return opening;
+    }
+
+    public LocalTime getClosing() {
+        return closing;
+    }
+    
+    
 
     @Override
     public int hashCode() {

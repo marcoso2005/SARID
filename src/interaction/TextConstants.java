@@ -13,4 +13,10 @@ public class TextConstants {
     public static final String titleSelectidiom = "Seleccione el idioma";
     public static final String cancel = "Cancelar";
     public static final String changeIdiom = "Cambiar idioma";
+    public static final String previousDay = "Dia anterior";
+    public static final String followingDay = "Dia siguiente";
+    public static final String previousHour = "Hora anterior";
+    public static final String followingHour = "Hora siguiente";
+    public static final String titleSelectFacilityPrefix = "Seleccione para: %DATE% de %START% a %END%";
+    
 }
