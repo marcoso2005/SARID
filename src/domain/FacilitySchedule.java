@@ -26,6 +26,13 @@ public class FacilitySchedule implements Serializable {
     public FacilitySchedule() {
         deserialize();
         deleteOldReservations();
+        reservations.forEach((sportFacility, dates) -> {
+    dates.forEach((dateTime, quantity) -> {
+        System.out.println("Instalación: " + sportFacility);
+        System.out.println("Fecha: " + dateTime);
+        System.out.println("Cantidad: " + quantity);
+    });
+});
     }
 
     public boolean reservate(LocalDateTime date, SportFacility facility) {

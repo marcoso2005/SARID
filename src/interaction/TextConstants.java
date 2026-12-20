@@ -24,6 +24,7 @@ public class TextConstants {
     
     public static final String textDescription = "Descripcion: ";
     public static final String textPrice = "Precio: ";
+    public static final String textSuccessReservation = "La reserva se ha realizado con existo, no olvide su tiket ";
     
     
 }

@@ -47,15 +47,17 @@ public class SportFacilitySelectionScreen extends Screen {
         SportsCenter sportsCenter = this.operationContext.getSportCenter();
         Sport selectedSport = operationContext.getShoppingCart().getSport();
         FacilitySchedule facilitySchedule = sportsCenter.getFacilitySchedule();
-        List<SportFacility> facilities = new ArrayList<>(selectedSport.getFacilitySet());
+        Set<SportFacility> facilitiesSet = selectedSport.getFacilitySet();
+        List<SportFacility> facilitiesList = new ArrayList<>();
 
         kiosk.setTitle(TextConstants.titleSelectFacilityPrefix, showDate);
 
         char optionNumber = 'A';
-        for (SportFacility sf : facilities) {
+        for (SportFacility sf : facilitiesSet) {
             if (facilitySchedule.bookingCountAt(showDate, sf) < sf.getReservationLimit()) {
                 if (sf.getOpening().getHour() <= showDate.getHour() && sf.getClosing().getHour() > showDate.getHour()) {
                     kiosk.setOperation(optionNumber, sf.getName() + " - " + sf.getPrice() + "€");
+                    facilitiesList.add(sf);
                     optionNumber++;
                 }
             }
@@ -88,7 +90,7 @@ public class SportFacilitySelectionScreen extends Screen {
         } else if (selectedChar >= 'A' && selectedChar <= 'O') {
             int selectedOption = selectedChar - 'A';
             ShoppingCart shoppingCart = operationContext.getShoppingCart();
-            shoppingCart.setSportFacility(facilities.get(selectedOption));
+            shoppingCart.setSportFacility(facilitiesList.get(selectedOption));
             shoppingCart.setReservation(showDate);
             nextScreen = new PaymentScreen(operationContext);
         }
