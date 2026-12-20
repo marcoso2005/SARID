@@ -29,14 +29,24 @@ public class FacilitySchedule implements Serializable {
     }
 
     public boolean reservate(LocalDateTime date, SportFacility facility) {
-        return false;
+        if (!reservations.containsKey(facility)) {
+            reservations.put(facility, new HashMap<LocalDateTime, Integer>());
+        }
+        Map<LocalDateTime, Integer> facilityReservations = reservations.get(facility);
+        if (facilityReservations.containsKey(date)) {
+            facilityReservations.put(date, facilityReservations.get(date) + 1);
+        } else {
+            facilityReservations.put(date, 1);
+        }
+        serialize();
+        return true;
     }
 
     public int bookingCountAt(LocalDateTime date, SportFacility facility) {
-        Map<LocalDateTime,Integer> sportReservations = reservations.get(facility);
+        Map<LocalDateTime, Integer> sportReservations = reservations.get(facility);
         int numReservations = 0;
-        if(sportReservations != null){
-            numReservations = sportReservations.get(date);
+        if (sportReservations != null) {
+            numReservations = sportReservations.getOrDefault(date, 0);
         }
         return numReservations;
     }
@@ -53,8 +63,8 @@ public class FacilitySchedule implements Serializable {
         reservations = new HashMap<>();
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("./config/reservations.dat"))) {
             reservations = (Map<SportFacility, Map<LocalDateTime, Integer>>) in.readObject();
-        } catch(EOFException e){
-        }catch (IOException e) {
+        } catch (EOFException e) {
+        } catch (IOException e) {
             System.err.println("Error al abrir el fichero: " + e.getMessage());
         } catch (ClassNotFoundException e) {
             System.err.println("No se encontro la clase: " + e.getMessage());

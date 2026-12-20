@@ -33,18 +33,27 @@ public class SelfOrderKioskProxy {
     public void setTitle(String title) {
         kiosk.setTitle(translator.translate(title));
     }
-    
+
     public void setTitle(String titleKey, LocalDateTime start) {
-    LocalDateTime end = start.plusHours(1);
-    String formattedDate = start.toLocalDate().format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(translator.getLocale()));
-    DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("HH:mm");
-    String title = translator.translate(titleKey)
-            .replace("%DATE%", formattedDate)
-            .replace("%START%", start.toLocalTime().format(timeFmt))
-            .replace("%END%", end.toLocalTime().format(timeFmt));
-    kiosk.setTitle(title);
-}
+
+        String formattedDate = formatDate(start);
+
+        String title = translator.translate(titleKey)
+                .replace("%DATE%", formattedDate)
+                .replace("%START%", formatTime(start))
+                .replace("%END%", formatTime(start.plusHours(1)));
+        kiosk.setTitle(title);
+    }
+
+    public String formatDate(LocalDateTime date) {
+        return date.toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(translator.getLocale()));
+    }
+
+    public String formatTime(LocalDateTime time) {
+        DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("HH:mm");
+        return time.toLocalTime().format(timeFmt);
+
+    }
 
     public void setDescription(String description) {
         kiosk.setDescription(translator.translate(description));

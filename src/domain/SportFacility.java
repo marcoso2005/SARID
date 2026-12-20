@@ -4,6 +4,7 @@
  */
 package domain;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.Objects;
@@ -12,7 +13,7 @@ import java.util.Objects;
  *
  * @author 2005m
  */
-public class SportFacility implements Comparable<SportFacility> {
+public class SportFacility implements Comparable<SportFacility>, Serializable {
 
     private String name;
     private String description;

@@ -42,7 +42,7 @@ public class SportFacilitySelectionScreen extends Screen {
         SelfOrderKioskProxy kiosk = operationContext.getKiosk();
         kiosk.clearScreen();
 
-        this.configureButtons(kiosk);
+        this.configureButtons();
 
         SportsCenter sportsCenter = this.operationContext.getSportCenter();
         Sport selectedSport = operationContext.getShoppingCart().getSport();
@@ -53,7 +53,7 @@ public class SportFacilitySelectionScreen extends Screen {
 
         char optionNumber = 'A';
         for (SportFacility sf : facilities) {
-            if (facilitySchedule.bookingCountAt(LocalDateTime.MAX, sf) < sf.getReservationLimit()) {
+            if (facilitySchedule.bookingCountAt(showDate, sf) < sf.getReservationLimit()) {
                 if (sf.getOpening().getHour() <= showDate.getHour() && sf.getClosing().getHour() > showDate.getHour()) {
                     kiosk.setOperation(optionNumber, sf.getName() + " - " + sf.getPrice() + "€");
                     optionNumber++;
@@ -96,7 +96,9 @@ public class SportFacilitySelectionScreen extends Screen {
         return nextScreen;
     }
 
-    public void configureButtons(SelfOrderKioskProxy kiosk) {
+    @Override
+    public void configureButtons() {
+        SelfOrderKioskProxy kiosk = operationContext.getKiosk();
         super.configureButtons();
         kiosk.setOperation('P', TextConstants.previousDay);
         kiosk.setOperation('Q', TextConstants.followingDay);
